@@ -43,3 +43,8 @@ def get_phrase_time_limit() -> int:
     return int(os.getenv("PHRASE_TIME_LIMIT", "8"))
 
 
+def get_microphone_index() -> int:
+    """Return preferred microphone index."""
+    return int(os.getenv("MICROPHONE_INDEX", "-1"))
+
+

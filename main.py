@@ -14,7 +14,7 @@ from actions import route_action
 from utils import match_intent, log_command
 import threading
 from threading import Event
-from assistant.state import INTERACTION_IN_PROGRESS
+from state import INTERACTION_IN_PROGRESS
 
 FOLLOW_UP_PROMPTS = [
     "What do you want me to do next?",

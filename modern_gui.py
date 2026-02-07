@@ -30,7 +30,7 @@ from actions import route_action
 from utils import match_intent, log_command
 from wake_word import WakeWordDetector
 from config import get_gemini_api_key, get_livekit_api_key, get_livekit_api_secret
-from assistant.state import INTERACTION_IN_PROGRESS
+from state import INTERACTION_IN_PROGRESS
 from plugin_manager import PluginManager, PluginManagerDialog
 from startup_manager import StartupManagerWidget
 

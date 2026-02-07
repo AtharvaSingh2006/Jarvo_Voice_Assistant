@@ -1,5 +1,45 @@
 [
   {
+    "command": "take_screenshot",
+    "response": "Sorry, I couldn't process that question right now.",
+    "timestamp": "00:41:48"
+  },
+  {
+    "command": "tell_time",
+    "response": "Command executed successfully.",
+    "timestamp": "00:41:41"
+  },
+  {
+    "command": "play song",
+    "response": "Command executed successfully.",
+    "timestamp": "00:41:12"
+  },
+  {
+    "command": "open chrome",
+    "response": "Opened chrome",
+    "timestamp": "00:40:29"
+  },
+  {
+    "command": "open chrome",
+    "response": "Opened chrome",
+    "timestamp": "00:40:17"
+  },
+  {
+    "command": "tell_time",
+    "response": "Command executed successfully.",
+    "timestamp": "00:39:54"
+  },
+  {
+    "command": "open chrome",
+    "response": "Opened chrome",
+    "timestamp": "00:34:10"
+  },
+  {
+    "command": "open copilot",
+    "response": "Failed to open copilot",
+    "timestamp": "00:12:55"
+  },
+  {
     "command": "open google chrome",
     "response": "Opened chrome",
     "timestamp": "23:23:32"

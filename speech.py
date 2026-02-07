@@ -65,6 +65,33 @@ class GoogleSTT(STTEngine):
             return None
 
 
+class SphinxSTT(STTEngine):
+    """CMU Sphinx offline Speech Recognition engine"""
+    
+    def __init__(self):
+        super().__init__("sphinx")
+        self.recognizer = sr.Recognizer()
+        
+    def recognize(self, audio_data) -> Optional[str]:
+        try:
+            return self.recognizer.recognize_sphinx(audio_data)
+        except sr.UnknownValueError:
+            return None
+        except sr.RequestError as e:
+            logger.error(f"Sphinx STT error: {e}")
+            return None
+            
+    def is_available(self) -> bool:
+        try:
+            # Test if Sphinx is available
+            recognizer = sr.Recognizer()
+            recognizer.recognize_sphinx  # Just check if method exists
+            return True
+        except (AttributeError, ImportError):
+            logger.error("Sphinx not available. Install with: pip install pocketsphinx")
+            return False
+
+
 class VoskSTT(STTEngine):
     """Vosk offline Speech Recognition engine"""
     
@@ -224,6 +251,12 @@ class MicrophoneManager:
         self.quality_scores = {}
         self.selected_index = None
         
+        # Auto-select microphone from config if available
+        from config import get_microphone_index
+        mic_index = get_microphone_index()
+        if mic_index >= 0:
+            self.selected_index = mic_index
+        
     def discover_microphones(self) -> List[str]:
         """Discover and assess available microphones"""
         try:
@@ -319,6 +352,8 @@ class SpeechRecognizer:
         
         if engine_name == "google":
             self.stt_engine = GoogleSTT()
+        elif engine_name == "sphinx":
+            self.stt_engine = SphinxSTT()
         elif engine_name == "vosk":
             self.stt_engine = VoskSTT()
         elif engine_name == "whisper":
@@ -392,7 +427,7 @@ class SpeechRecognizer:
             return None
             
         # Use appropriate recognizer based on engine
-        if isinstance(self.stt_engine, GoogleSTT):
+        if isinstance(self.stt_engine, (GoogleSTT, SphinxSTT)):
             recognizer = self.stt_engine.recognizer
         else:
             recognizer = sr.Recognizer()

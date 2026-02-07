@@ -12,7 +12,7 @@ from datetime import datetime
 from speech import speak
 import re
 from utils import log_command
-from assistant.state import INTERACTION_IN_PROGRESS
+from state import INTERACTION_IN_PROGRESS
 from contextlib import contextmanager
 from ai_conversation import ask_ai, clear_conversation
 
